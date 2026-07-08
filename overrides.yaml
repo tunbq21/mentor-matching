@@ -1,0 +1,29 @@
+# ─── Manual Overrides ─────────────────────────────────────────────────────────
+# Edit this file and re-run the pipeline. No code changes needed.
+
+# Force specific student–mentor pairs (always assigned regardless of score)
+force_pairs: []
+# Example:
+# force_pairs:
+#   - student_id: "d6b3c2d4-da2e-4105-8601-82c4032e5c89"
+#     mentor_id:  "b496298a-cb3c-47aa-98d5-ec824b89207d"
+#     reason:     "Parent special request"
+
+# Block specific pairs (never assigned)
+block_pairs: []
+# Example:
+# block_pairs:
+#   - student_id: "abc-123"
+#     mentor_id:  "xyz-456"
+
+# Remove students from the pool entirely
+skip_students: []
+# Example:
+# skip_students:
+#   - "student-uuid-1"
+
+# Remove mentors from the pool entirely
+skip_mentors: []
+# Example:
+# skip_mentors:
+#   - "mentor-uuid-1"

@@ -1,0 +1,61 @@
+# ─── Matching Pipeline Config ─────────────────────────────────────────────────
+
+pipeline:
+  session_duration_minutes: 60     # Assumed session length (student only has start_time)
+  max_students_per_mentor: 10      # Max students per mentor
+  algorithm: optimal               # greedy | optimal (Hungarian algorithm)
+  simulate_rejection: true         # Enable Q4 rejection simulation
+  gender_as_hard_constraint: true  # Block mismatched gender if preference is explicit
+
+# ─── LLM Settings ─────────────────────────────────────────────────────────────
+
+llm:
+  provider: openai                         # openai | gemini | none (offline fallback)
+  model: gpt-4o-mini                       # Cost-effective, fast
+  cache: true                              # Cache LLM responses (avoid re-calling)
+  cache_dir: .cache/llm
+  async_batch_size: 50                     # Parallel calls for ExplainerAgent
+
+# ─── Embedding Settings ───────────────────────────────────────────────────────
+
+embedding:
+  model: paraphrase-multilingual-MiniLM-L12-v2   # Local, supports Vietnamese + English
+  cache_path: .cache/embeddings.npy
+  fields:
+    student: [expectation, symptom]
+    mentor:  [personalites, expectation]
+
+# ─── Scoring Weights (must sum to 1.0) ────────────────────────────────────────
+
+weights:
+  gender_match: 0.25               # Hard preference match
+  time_quality: 0.15               # Slot buffer (flexibility)
+  semantic_student_mentor: 0.25    # student.expectation ↔ mentor.personalites
+  semantic_mentor_student: 0.20    # mentor.expectation ↔ student profile (Q3)
+  keyword_symptom: 0.15            # symptom keywords ↔ mentor expertise
+
+# ─── Thresholds ───────────────────────────────────────────────────────────────
+
+thresholds:
+  min_acceptable_score: 0.30       # Below → fit_quality = "poor"
+  good_score_threshold: 0.60       # Above → fit_quality = "good"
+  time_buffer_minutes: 15          # Min buffer after session end in mentor window
+
+# ─── Rejection Simulation (Q4) ────────────────────────────────────────────────
+
+rejection:
+  base_rate: 0.20                  # Base rejection probability
+  score_weighted: true             # true → low score = higher rejection chance
+  max_rematch_iterations: 3        # Max re-matching loops before giving up
+
+# ─── Data Paths ───────────────────────────────────────────────────────────────
+
+data:
+  mentors: data/mentors_prod_200_enriched.csv
+  students: data/students_prod_2000_enriched.csv
+
+output:
+  dir: output
+  assignments: output/assignments.csv
+  unassigned: output/unassigned.csv
+  report: output/report.md

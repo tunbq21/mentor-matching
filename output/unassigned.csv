@@ -1,0 +1,66 @@
+student_id,student_name,reason,phase
+1410a5da-cf4f-45f1-827a-77d75eca243e,Nguyễn Minh Khang,no_time_overlap,Q1
+1095f6ab-4790-49ed-9eab-a285af96e059,Hoàng Minh Khoa,no_time_overlap,Q1
+6a83b07b-6437-44c5-b180-8b8452eda4e0,Nguyễn Thanh Tùng,no_time_overlap,Q1
+a3c94dcd-b0a6-4890-bbdb-0dbe3d3a9165,Nguyễn Thiên Phúc,no_time_overlap,Q1
+b7e5979a-0749-481f-a4f5-819f36d1c813,Nguyễn Ngọc Thiên Kim,no_time_overlap,Q1
+757aaf2f-2343-4ab8-a63f-0ac373293c49,Nguyễn Viết Thuần,no_time_overlap,Q1
+e8464ce2-2cd9-45da-abf3-226b371f35e4,GIA BẢO,no_time_overlap,Q1
+273c3727-dedb-44f4-9a60-d24c546d41f3,Trần Quang Minh,no_time_overlap,Q1
+0bf5b957-a69b-434f-a560-52a3aa9df20b,Nguyễn Lê Na,no_time_overlap,Q1
+69fac0be-38ae-4dde-a4ec-87334ad11801,Đức Anh,no_time_overlap,Q1
+aa8bebaa-8ee2-4d76-a841-9bd01b89c8ff,Hà Huy Gia Bảo,no_time_overlap,Q1
+1c24f1f5-1399-47c9-92a8-6a112f8d66ae,Trương Gia Hưng,no_time_overlap,Q1
+2d755d42-2aa5-4cd4-8b6a-6f5894bd7518,Phạm Nhật Minh,no_time_overlap,Q1
+902c3fde-1fd8-4d68-8aa7-3ff9248b3305,Nguyễn Huy Hùng,no_time_overlap,Q1
+67858ba1-a651-491b-ab7d-c426bf1282a5,Nguyễn Hồng Hạnh,no_time_overlap,Q1
+954993ec-0449-4829-8418-188c4584db41,Nguyễn Thị Ngọc Anh,no_time_overlap,Q1
+98bfa86e-491a-4d4b-b635-d2f807f27715,NGUYỄN BẢO QUYÊN,no_time_overlap,Q1
+9703df00-6f58-4509-b2eb-b28245843c9d,Tô Minh Nguyệt,no_time_overlap,Q1
+5b9bc7c5-f2ba-46ab-adeb-e036f1e65e78,Lê Phúc Nguyên,no_time_overlap,Q1
+d7efe1fe-3f40-46be-be42-30d481e3d38b,NGUYỄN HOÀNG GIA BẢO,no_time_overlap,Q1
+7a796604-3045-4921-bb95-f2156240e859,Hoàng Hà Trang,no_time_overlap,Q1
+61bfe040-ab40-4e19-a8a3-1c2d792f539a,Nguyễn Nhật Ánh,no_time_overlap,Q1
+94088d79-2e36-4670-b820-0128a7cc6335,Nguyễn Phương Thảo,no_time_overlap,Q1
+3c7971ad-d2c2-49dd-9eee-ce0ba19a41c3,nguyễn mạnh hào,no_time_overlap,Q1
+db69170f-b224-481c-8a2e-2d588cdb3acf,Nguyễn Linh Đan,no_time_overlap,Q1
+1950ef21-5300-49b0-8de2-90a1357af7f2,NGUYỄN HUY GIA BẢO,no_time_overlap,Q1
+7dffbe71-5e38-4d6a-85d3-d617db5b7f79,Phan Anh Quốc,no_time_overlap,Q1
+d9e28c72-1e19-4746-9194-89f995e73ea6,Nguyễn Bảo Châu,no_time_overlap,Q1
+f6c37164-4a83-4ffe-96ee-35504f1f78b9,Ngô Bách Lâm,no_available_mentor_after_rejection,Q4
+b515af00-a9c9-43b3-bf13-87dbb790544b,LÊ NGUYỄN UYÊN PHƯƠNG,no_available_mentor_after_rejection,Q4
+0f011ceb-bbe8-4179-8b6d-4d11dc5cc3ec,Bế Xuân Tùng,no_available_mentor_after_rejection,Q4
+276b0606-6ef6-45c8-8182-05cdf42392f7,TRƯƠNG NHƯ PHÚC,no_available_mentor_after_rejection,Q4
+b57728ef-c6a5-4aba-81e5-956d0c3213f1,Huỳnh Thiên Phúc,no_available_mentor_after_rejection,Q4
+a6246fb9-6a78-443f-9c83-042ae30500a7,Nguyễn Đào Gia Huy,no_available_mentor_after_rejection,Q4
+0a606ea1-bd68-4777-9179-7f9cb7790c75,Trần Phan Anh Tuấn,no_available_mentor_after_rejection,Q4
+003f2083-1250-447d-ba38-bde0d71bf21f,Nguyễn Thị Khánh Linh,no_available_mentor_after_rejection,Q4
+6509096b-3d8e-4bac-8aef-61a91fd98c12,Phạm Duy Khánh,no_available_mentor_after_rejection,Q4
+6ada2bbe-052b-4130-8789-f56e31ce6fce,Cung đức toàn,no_available_mentor_after_rejection,Q4
+83f37e5b-17e3-4a43-a762-48a88ab9b01b,LƯU AN,no_available_mentor_after_rejection,Q4
+8c7f0659-a589-4f06-8397-5a91fa34931a,NGUYỄN MINH ĐĂNG,no_available_mentor_after_rejection,Q4
+32520c73-8637-465d-8b47-8c0002fa4b72,Đăng Khôi,no_available_mentor_after_rejection,Q4
+de3c10be-394b-489f-8747-cddc1cfa24cb,Nguyễn Hà Phương,no_available_mentor_after_rejection,Q4
+c289d246-cf5d-4cf7-9a7c-fcae8d4d48f7,Ngô Ngọc Vinh Quang,no_available_mentor_after_rejection,Q4
+c7bd296e-8cf7-42ad-9b9e-1315fc9ead87,Chu Thị Nguyệt Nga,no_available_mentor_after_rejection,Q4
+741df020-8986-467c-83de-3fcfa3b2d0d7,Đào Tiến Tùng,no_available_mentor_after_rejection,Q4
+123c82af-d2c7-49c0-acff-d817fd81a7a9,PHẠM THÙY ANH,no_available_mentor_after_rejection,Q4
+639327db-d385-4864-80b2-fd20ffc22b15,Giang Tuấn Kiệt,no_available_mentor_after_rejection,Q4
+e3a67999-0d85-4f86-9a93-f738ee5c262e,Đỗ Hà Thu,no_available_mentor_after_rejection,Q4
+49aeb030-abad-457c-a1b9-469573db50d4,BÙI THANH NGÂN,no_available_mentor_after_rejection,Q4
+f5911ac2-d7cf-4ebd-a521-806bd3b9954c,Nguyễn Đức Anh,no_available_mentor_after_rejection,Q4
+9e660094-58ee-409e-83a5-f7733b1f081b,Nguyễn Hùng,no_available_mentor_after_rejection,Q4
+c4cded15-4d5d-4162-8752-2d254710bcd7,NGUYỄN ANH QUÂN,no_available_mentor_after_rejection,Q4
+88382d3d-1c03-4586-aaf7-fc7f3d7a3a64,Trần Quốc Vượng,no_available_mentor_after_rejection,Q4
+ab883dc2-6722-4f92-a085-98f1f6cdee38,Trương Hoàng Bảo,no_available_mentor_after_rejection,Q4
+4fdce1cb-3caf-488f-b16a-1e98be43d9bb,Nguyễn Đăng Khôi,no_available_mentor_after_rejection,Q4
+c53a7025-56a7-4e2b-9936-e2233e3cde19,Đỗ Vũ Bảo An,no_available_mentor_after_rejection,Q4
+934748e5-2092-4e75-8abf-7853b4970a82,Vũ Lê Vy,no_available_mentor_after_rejection,Q4
+5cf0e406-6f6f-4fd9-b71e-25ab8ed0b17f,Nguyễn Đức Long,no_available_mentor_after_rejection,Q4
+e4018669-83d5-4bc2-a8fe-988ef8d9a514,Dương Nguyễn Như Ngọc,no_available_mentor_after_rejection,Q4
+34df4d4a-59ec-40e6-a224-fa86a6d1ad98,Phạm Phương Linh,no_available_mentor_after_rejection,Q4
+c0ca5f7c-9d04-4b64-a87a-ee46cbe8b443,Phạm Minh Đức,no_available_mentor_after_rejection,Q4
+c717eb9d-2b5c-4c52-8d63-31ca61fdeb59,Nguyễn Hải Hà,no_available_mentor_after_rejection,Q4
+999eeb02-7c8b-4260-97f0-61449e46e545,Bảo Hân,no_available_mentor_after_rejection,Q4
+3c7809cb-d510-4932-80ca-58ec822d28c0,Nguyễn Duy Khánh,no_available_mentor_after_rejection,Q4
+0ed9c534-a5a7-420d-b5b3-252e71b6c6e6,Trần Hạo Nam,no_available_mentor_after_rejection,Q4
