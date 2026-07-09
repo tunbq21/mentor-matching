@@ -52,7 +52,7 @@ with st.sidebar:
     st.markdown("**Quick Run**")
     no_llm = st.toggle("Offline mode (no LLM)", value=False)
     simulate_rej = st.toggle("Simulate rejection (Q4)", value=True)
-    if st.button("> Run Pipeline", type="primary", use_container_width=True):
+    if st.button("> Run Pipeline", type="primary"):
         st.session_state["trigger_run"] = True
     st.divider()
     st.caption("Files")
@@ -70,6 +70,23 @@ tab_config, tab_run, tab_results, tab_report, tab_overrides = st.tabs(
 # ═══════════════════════════════════════════════════════════════
 with tab_config:
     st.header("Pipeline Configuration")
+
+    with st.expander("ℹ️ Matching Rules & Context (Click to expand)", expanded=True):
+        st.markdown("""
+        **1. Time Overlap & Mentor Capacity:**
+        - Sessions are strictly 1-on-1 and last for the configured duration (default: 60 mins).
+        - A mentor's capacity is constrained by their *actual* available time blocks, not just `max_students_per_mentor`.
+        - The system uses strict interval booking to ensure no two students are scheduled in overlapping times for the same mentor.
+        
+        **2. Scoring (0.0 to 1.0):**
+        - The AI score is a weighted sum of Gender Match, Time Quality, Semantic similarities, and Keyword overlap.
+        - The weights configured below are automatically normalized in the backend so the final score is bounded between `0.0` and `1.0`.
+
+        **3. Rejection Simulation (Q4):**
+        - The rejection probability is dynamically calculated based on the match score: `p = base_rate * (2 - normalized_score)`.
+        - Rejected mentors are blacklisted for that student, and the student is greedily re-matched with the next best available mentor.
+        """)
+
     cfg = _load_yaml(CONFIG_PATH)
 
     col1, col2 = st.columns(2)
@@ -95,13 +112,13 @@ with tab_config:
 
         st.subheader("LLM")
         llm_provider = st.selectbox(
-            "LLM Provider", ["openai", "gemini", "none"],
-            index=["openai", "gemini", "none"].index(
-                cfg.get("llm", {}).get("provider", "openai")
+            "LLM Provider", ["gemini", "none"],
+            index=["gemini", "none"].index(
+                cfg.get("llm", {}).get("provider", "gemini")
             )
         )
         llm_model = st.text_input(
-            "Model", value=cfg.get("llm", {}).get("model", "gpt-4o-mini")
+            "Model", value=cfg.get("llm", {}).get("model", "gemini-2.5-flash")
         )
 
     with col2:
@@ -241,7 +258,6 @@ with tab_results:
 
         st.dataframe(
             filtered,
-            use_container_width=True,
             column_config={
                 "score": st.column_config.ProgressColumn("Score", min_value=0, max_value=1),
                 "fit_quality": st.column_config.TextColumn("Fit"),
@@ -251,7 +267,7 @@ with tab_results:
 
         st.subheader("Unassigned Students")
         if not undf.empty:
-            st.dataframe(undf, use_container_width=True)
+            st.dataframe(undf)
         else:
             st.success("All students were assigned!")
     else:
@@ -306,7 +322,7 @@ with tab_overrides:
     st.subheader("Block Pairs")
     block_pairs = ovr.get("block_pairs", [])
     if block_pairs:
-        st.dataframe(pd.DataFrame(block_pairs), use_container_width=True)
+        st.dataframe(pd.DataFrame(block_pairs))
     else:
         st.info("No block pairs configured.")
 

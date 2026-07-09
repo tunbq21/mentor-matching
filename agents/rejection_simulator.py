@@ -19,7 +19,7 @@ import logging
 import random
 
 from state import MatchingState
-from tools.time_tools import best_slot
+from tools.time_tools import best_slot, is_slot_available, _time_to_minutes
 
 logger = logging.getLogger(__name__)
 
@@ -52,12 +52,8 @@ def rejection_simulator_agent(state: MatchingState) -> MatchingState:
     mentor_map = {m["ID"]: m for m in state["mentors"]}
     student_map = {s["ID"]: s for s in state["students"]}
 
-    # Track mentor load after initial assignment
-    mentor_load: dict[str, int] = {}
-    for a in assignments:
-        mentor_load[a["mentor_id"]] = mentor_load.get(a["mentor_id"], 0) + 1
-
-    max_per_mentor: int = cfg["pipeline"]["max_students_per_mentor"]
+    mentor_booked_slots: dict[str, list[dict]] = state.get("mentor_booked_slots", {mid: [] for mid in mentor_map})
+    session_duration: int = cfg["pipeline"].get("session_duration_minutes", 60)
 
     # ── Simulate rejections ───────────────────────────────────────────────────
     rejected: list[dict] = []
@@ -72,7 +68,13 @@ def rejection_simulator_agent(state: MatchingState) -> MatchingState:
 
         if rng.random() < p:
             rejected.append(a)
-            mentor_load[a["mentor_id"]] = max(0, mentor_load.get(a["mentor_id"], 1) - 1)
+            # Free up the mentor's time slot
+            s_start = _time_to_minutes(a["assigned_time"])
+            mid = a["mentor_id"]
+            mentor_booked_slots[mid] = [
+                b for b in mentor_booked_slots[mid]
+                if not (b["day"] == a["assigned_day"].lower() and b["start_min"] == s_start)
+            ]
         else:
             kept.append(a)
 
@@ -97,18 +99,40 @@ def rejection_simulator_agent(state: MatchingState) -> MatchingState:
         for a in pending:
             sid = a["student_id"]
             bad_mentors = blacklist.get(sid, set())
-            candidates = [
-                (score_matrix.get(sid, {}).get(mid, 0.0), mid)
-                for mid in feasible_pairs.get(sid, [])
-                if mid not in bad_mentors and mentor_load.get(mid, 0) < max_per_mentor
-            ]
+            
+            candidates = []
+            for mid in feasible_pairs.get(sid, []):
+                if mid in bad_mentors or mid not in score_matrix.get(sid, {}):
+                    continue
+                # Check for non-overlapping slot
+                slots = feasible_slots.get(sid, {}).get(mid, [])
+                valid_slots = [
+                    slot for slot in slots
+                    if is_slot_available(
+                        slot["day"], slot["start_time"], session_duration, mentor_booked_slots[mid]
+                    )
+                ]
+                if valid_slots:
+                    candidates.append((score_matrix[sid][mid], mid, valid_slots))
+
             if not candidates:
                 still_pending.append(a)
                 continue
-            score, mid = max(candidates)
-            mentor_load[mid] = mentor_load.get(mid, 0) + 1
-            slots = feasible_slots.get(sid, {}).get(mid, [])
-            slot = best_slot(slots) or {}
+            
+            score, mid, valid_slots = max(candidates, key=lambda x: x[0])
+            slot = best_slot(valid_slots)
+            if not slot:
+                still_pending.append(a)
+                continue
+            
+            # Book it!
+            s_start = _time_to_minutes(slot["start_time"])
+            mentor_booked_slots[mid].append({
+                "day": slot["day"].lower(),
+                "start_min": s_start,
+                "end_min": s_start + session_duration
+            })
+            
             student = student_map[sid]
             mentor = mentor_map[mid]
             kept.append({

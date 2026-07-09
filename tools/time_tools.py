@@ -21,6 +21,27 @@ def _time_to_minutes(t: str) -> int:
     return dt.hour * 60 + dt.minute
 
 
+def is_slot_available(
+    day: str,
+    start_time: str,
+    session_duration: int,
+    booked_slots: list[dict]
+) -> bool:
+    """
+    Check if a proposed slot overlaps with any booked slots.
+    booked_slots is a list of {"day": str, "start_min": int, "end_min": int}
+    """
+    day = day.lower()
+    s_start = _time_to_minutes(start_time)
+    s_end = s_start + session_duration
+
+    for booked in booked_slots:
+        if booked["day"] == day:
+            if max(s_start, booked["start_min"]) < min(s_end, booked["end_min"]):
+                return False
+    return True
+
+
 def check_time_overlap(
     student: dict,
     mentor: dict,

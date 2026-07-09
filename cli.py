@@ -29,7 +29,7 @@ from rich.progress import Progress, SpinnerColumn, TextColumn
 from rich.table import Table
 
 load_dotenv()
-console = Console()
+console = Console(force_jupyter=False, highlight=False, legacy_windows=False)
 
 
 def _load_yaml(path: str) -> dict:
@@ -85,9 +85,10 @@ def _run_pipeline(
         final_state = graph.get_state(config=config_obj).values
     else:
         with Progress(
-            SpinnerColumn(),
+            SpinnerColumn(spinner_name="line"),
             TextColumn("[progress.description]{task.description}"),
             console=console,
+            transient=True,
         ) as progress:
             task = progress.add_task("Running matching pipeline...", total=None)
             final_state = None
@@ -97,7 +98,7 @@ def _run_pipeline(
                     if msgs:
                         progress.update(task, description=msgs[-1])
                     final_state = out_state
-            progress.update(task, description="✅ Done", completed=True)
+            progress.update(task, description="[green]Done![/green]", completed=True)
 
     return final_state or {}
 

@@ -69,14 +69,23 @@ def _score_pair(
         mentor.get("expectation", "") + " " + mentor.get("personalites", ""),
     )
 
-    # ── Weighted sum ──────────────────────────────────────────────────────────
+    # ── Weighted sum (Normalized) ──────────────────────────────────────────────
     w = weights
+    raw_weights = [
+        w.get("gender_match", 0.25),
+        w.get("time_quality", 0.15),
+        w.get("semantic_student_mentor", 0.25),
+        w.get("semantic_mentor_student", 0.20),
+        w.get("keyword_symptom", 0.15)
+    ]
+    weight_sum = sum(raw_weights) or 1.0
+    
     total = (
-        w.get("gender_match", 0.25) * scores["gender"]
-        + w.get("time_quality", 0.15) * scores["time"]
-        + w.get("semantic_student_mentor", 0.25) * scores["s2m"]
-        + w.get("semantic_mentor_student", 0.20) * scores["m2s"]
-        + w.get("keyword_symptom", 0.15) * scores["kw"]
+        (raw_weights[0] / weight_sum) * scores["gender"]
+        + (raw_weights[1] / weight_sum) * scores["time"]
+        + (raw_weights[2] / weight_sum) * scores["s2m"]
+        + (raw_weights[3] / weight_sum) * scores["m2s"]
+        + (raw_weights[4] / weight_sum) * scores["kw"]
     )
     return round(float(total), 4)
 

@@ -9,36 +9,36 @@
 | Metric | Value |
 |--------|-------|
 | Total students | 2000 |
-| Assigned | 1741 (87.1%) |
-| Unassigned | 65 |
-| Avg AI score | **0.606** |
-| Baseline (random) | 0.519 |
-| AI lift vs baseline | **+16.7%** |
+| Assigned | 1863 (93.2%) |
+| Unassigned | 137 |
+| Avg AI score | **0.558** |
+| Baseline (random) | 0.435 |
+| AI lift vs baseline | **+28.4%** |
 | Gender satisfaction rate | 100.0% |
 
 ## Fit Quality Distribution
 
 | Quality | Count | % |
 |---------|-------|---|
-| Good | 1026 | 58.9% |
-| Acceptable | 715 | 41.1% |
-| Poor | 0 | 0.0% |
+| Good | 900 | 48.3% |
+| Acceptable | 755 | 40.5% |
+| Poor | 208 | 11.2% |
 
 ## Rejection and Re-matching (Q4)
 
 | Metric | Value |
 |--------|-------|
-| Rejected pairs | 491 (27.6%) |
-| Re-assigned | 454 |
-| Score before rejection | 0.611 |
-| Score after re-matching | 0.606 |
-| Score drop | +0.8% |
+| Rejected pairs | 547 (29.4%) |
+| Re-assigned | 547 |
+| Score before rejection | 0.535 |
+| Score after re-matching | 0.558 |
+| Score drop | -4.3% |
 
 ## Unassigned Breakdown
 
 | Reason | Count |
 |--------|-------|
-| no_available_mentor_after_rejection | 37 |
+| mentor_full_or_overlapping | 109 |
 | no_time_overlap | 28 |
 
 ## Config Used
@@ -61,8 +61,8 @@ llm:
   async_batch_size: 50
   cache: true
   cache_dir: .cache/llm
-  model: gpt-4o-mini
-  provider: none
+  model: gemini-2.5-flash
+  provider: gemini
 output:
   assignments: output/assignments.csv
   dir: output
@@ -83,22 +83,22 @@ thresholds:
   min_acceptable_score: 0.3
   time_buffer_minutes: 15
 weights:
-  gender_match: 0.25
+  gender_match: 0.0
   keyword_symptom: 0.15
   semantic_mentor_student: 0.2
   semantic_student_mentor: 0.25
-  time_quality: 0.15
+  time_quality: 0.4
 ```
 
 ## Agent Messages
 
 - [DataLoader] Loaded 200 mentors (0 skipped), 2000 students (0 skipped).
-- [GenderParser] 1234/2000 students have gender preference (regex mode). No-preference: 766.
+- [GenderParser] 1234/2000 students have gender preference (LLM mode). No-preference: 766.
 - [FeasibilityChecker] Feasible: 1972 students | No time: 28 | No gender match: 0
-- [Embedder] 4400 new embeddings computed, 4400 total in cache.
-- [Scorer] 1972 students scored | avg best score: 0.525 | baseline: 0.519
-- [Assigner] 1778 assigned | avg score: 0.611 | unassigned: 28
+- [Embedder] 0 new embeddings computed, 4400 total in cache.
+- [Scorer] 1972 students scored | avg best score: 0.440 | baseline: 0.435
+- [Assigner] 1863 assigned | avg score: 0.535 | unassigned: 137
 - [OverrideAgent] No force_pairs. Skipping.
-- [RejectionSim] 491/1778 pairs rejected.
-- [RejectionSim] Reassigned: 454 | Permanently unassigned: 37 | Score: 0.611 → 0.606 (+0.8%)
-- [Explainer] Generated 1741 explanations (rule-based fallback).
+- [RejectionSim] 547/1863 pairs rejected.
+- [RejectionSim] Reassigned: 547 | Permanently unassigned: 0 | Score: 0.535 → 0.558 (-4.3%)
+- [Explainer] Generated 1863 explanations (LLM).
