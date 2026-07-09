@@ -9,36 +9,36 @@
 | Metric | Value |
 |--------|-------|
 | Total students | 2000 |
-| Assigned | 1863 (93.2%) |
-| Unassigned | 137 |
-| Avg AI score | **0.558** |
-| Baseline (random) | 0.435 |
-| AI lift vs baseline | **+28.4%** |
+| Assigned | 1866 (93.3%) |
+| Unassigned | 134 |
+| Avg AI score | **0.437** |
+| Baseline (random) | 0.347 |
+| AI lift vs baseline | **+25.9%** |
 | Gender satisfaction rate | 100.0% |
 
 ## Fit Quality Distribution
 
 | Quality | Count | % |
 |---------|-------|---|
-| Good | 900 | 48.3% |
-| Acceptable | 755 | 40.5% |
-| Poor | 208 | 11.2% |
+| Good | 4 | 0.2% |
+| Acceptable | 1694 | 90.8% |
+| Poor | 168 | 9.0% |
 
 ## Rejection and Re-matching (Q4)
 
 | Metric | Value |
 |--------|-------|
-| Rejected pairs | 547 (29.4%) |
-| Re-assigned | 547 |
-| Score before rejection | 0.535 |
-| Score after re-matching | 0.558 |
-| Score drop | -4.3% |
+| Rejected pairs | 599 (32.1%) |
+| Re-assigned | 599 |
+| Score before rejection | 0.414 |
+| Score after re-matching | 0.437 |
+| Score drop | -5.4% |
 
 ## Unassigned Breakdown
 
 | Reason | Count |
 |--------|-------|
-| mentor_full_or_overlapping | 109 |
+| mentor_full_or_overlapping | 106 |
 | no_time_overlap | 28 |
 
 ## Config Used
@@ -62,7 +62,7 @@ llm:
   cache: true
   cache_dir: .cache/llm
   model: gemini-2.5-flash
-  provider: gemini
+  provider: none
 output:
   assignments: output/assignments.csv
   dir: output
@@ -84,10 +84,10 @@ thresholds:
   time_buffer_minutes: 15
 weights:
   gender_match: 0.0
-  keyword_symptom: 0.15
+  keyword_symptom: 0.25
   semantic_mentor_student: 0.2
-  semantic_student_mentor: 0.25
-  time_quality: 0.4
+  semantic_student_mentor: 0.35
+  time_quality: 0.2
 ```
 
 ## Agent Messages
@@ -96,9 +96,9 @@ weights:
 - [GenderParser] 1234/2000 students have gender preference (LLM mode). No-preference: 766.
 - [FeasibilityChecker] Feasible: 1972 students | No time: 28 | No gender match: 0
 - [Embedder] 0 new embeddings computed, 4400 total in cache.
-- [Scorer] 1972 students scored | avg best score: 0.440 | baseline: 0.435
-- [Assigner] 1863 assigned | avg score: 0.535 | unassigned: 137
+- [Scorer] 1972 students scored | avg best score: 0.353 | baseline: 0.347
+- [Assigner] 1866 assigned | avg score: 0.414 | unassigned: 134
 - [OverrideAgent] No force_pairs. Skipping.
-- [RejectionSim] 547/1863 pairs rejected.
-- [RejectionSim] Reassigned: 547 | Permanently unassigned: 0 | Score: 0.535 → 0.558 (-4.3%)
-- [Explainer] Generated 1863 explanations (LLM).
+- [RejectionSim] 599/1866 pairs rejected.
+- [RejectionSim] Reassigned: 599 | Permanently unassigned: 0 | Score: 0.414 → 0.437 (-5.4%)
+- [Explainer] Generated 1866 explanations (LLM).
